@@ -1,26 +1,79 @@
-@import "tailwindcss";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 217 33% 96%;
+    --foreground: 225 28% 15%;
+    --card: 0 0% 100%;
+    --card-foreground: 225 28% 15%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 225 28% 15%;
+    --primary: 223 78% 56%;
+    --primary-foreground: 210 40% 98%;
+    --secondary: 219 22% 89%;
+    --secondary-foreground: 225 28% 15%;
+    --muted: 220 19% 92%;
+    --muted-foreground: 223 11% 42%;
+    --accent: 24 94% 56%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 82% 57%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 218 23% 83%;
+    --input: 218 23% 83%;
+    --ring: 223 78% 56%;
+    --chart-1: 223 78% 56%;
+    --chart-2: 174 74% 36%;
+    --chart-3: 30 88% 54%;
+    --chart-4: 284 67% 59%;
+    --chart-5: 344 79% 57%;
+    --radius: 0.6rem;
   }
-}
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  .dark {
+    --background: 226 36% 10%;
+    --foreground: 214 32% 92%;
+    --card: 227 30% 14%;
+    --card-foreground: 214 32% 92%;
+    --popover: 227 30% 14%;
+    --popover-foreground: 214 32% 92%;
+    --primary: 24 95% 60%;
+    --primary-foreground: 20 15% 10%;
+    --secondary: 218 30% 21%;
+    --secondary-foreground: 214 32% 92%;
+    --muted: 220 25% 18%;
+    --muted-foreground: 215 16% 70%;
+    --accent: 191 85% 49%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 76% 58%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 220 24% 24%;
+    --input: 220 24% 24%;
+    --ring: 24 95% 60%;
+    --chart-1: 24 95% 60%;
+    --chart-2: 191 85% 49%;
+    --chart-3: 145 70% 45%;
+    --chart-4: 284 75% 63%;
+    --chart-5: 339 79% 58%;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html,
+  body {
+    @apply min-h-screen;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans), "Space Grotesk", sans-serif;
+    background-image:
+      radial-gradient(900px circle at 10% 10%, hsl(var(--primary) / 0.28), transparent 45%),
+      radial-gradient(1100px circle at 90% 20%, hsl(var(--chart-2) / 0.2), transparent 52%),
+      radial-gradient(1200px circle at 50% 100%, hsl(var(--chart-4) / 0.14), transparent 60%);
+    background-attachment: fixed;
+  }
 }
